@@ -176,8 +176,9 @@ def _axes(x0, y0, x1, y1, vmin, vmax, ticks, unit, days):
         parts.append(f'<text x="{x0 - 6}" y="{y + 4:.1f}" font-size="11" text-anchor="end" fill="{TEXT}">{t:g}{unit}</text>')
     # month labels on the first day of each month
     n = len(days)
+    first_month = next((i for i, d in enumerate(days) if d.endswith("-01")), n)
     for i, d in enumerate(days):
-        if d.endswith("-01") or i == 0:
+        if d.endswith("-01") or (i == 0 and first_month > 6):
             x = x0 + (i + 0.5) * (x1 - x0) / n
             label = dt.date.fromisoformat(d).strftime("%b %Y" if i == 0 or d[5:7] == "01" else "%b")
             parts.append(f'<text x="{x:.1f}" y="{y1 + 16}" font-size="11" fill="{TEXT}">{label}</text>')
@@ -206,10 +207,13 @@ def pm25_chart(rows: list[dict]) -> str:
         colour = naqi_category(v)[1]
         body += (f'<rect x="{x0 + i * bw + 0.6:.1f}" y="{y1 - h:.1f}" width="{max(bw - 1.2, 1):.1f}" '
                  f'height="{h:.1f}" fill="{colour}"><title>{r["date"]}: {v:g} µg/m³ ({r["naqi_pm25_category"]})</title></rect>\n')
-    for limit, label in ((60, "India 24h standard (60)"), (15, "WHO 24h guideline (15)")):
+    for limit, dash in ((60, "6 3"), (15, "2 3")):
         y = y1 - limit / vmax * (y1 - y0)
-        body += (f'<line x1="{x0}" x2="{x1}" y1="{y:.1f}" y2="{y:.1f}" stroke="{TEXT}" stroke-dasharray="5 4"/>'
-                 f'<text x="{x1 - 4}" y="{y - 5:.1f}" font-size="11" text-anchor="end" fill="{TEXT}">{label}</text>\n')
+        body += f'<line x1="{x0}" x2="{x1}" y1="{y:.1f}" y2="{y:.1f}" stroke="{TEXT}" stroke-dasharray="{dash}"/>\n'
+    body += (f'<line x1="{W - 300}" x2="{W - 280}" y1="{H - 17}" y2="{H - 17}" stroke="{TEXT}" stroke-dasharray="6 3"/>'
+             f'<text x="{W - 275}" y="{H - 13}" font-size="11" fill="{TEXT}">India 24h standard (60)</text>'
+             f'<line x1="{W - 140}" x2="{W - 120}" y1="{H - 17}" y2="{H - 17}" stroke="{TEXT}" stroke-dasharray="2 3"/>'
+             f'<text x="{W - 115}" y="{H - 13}" font-size="11" fill="{TEXT}">WHO guideline (15)</text>\n')
     # legend
     lx = x0
     for _, name, colour in NAQI_PM25:
