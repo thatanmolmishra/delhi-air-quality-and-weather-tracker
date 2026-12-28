@@ -7,6 +7,29 @@ A small, self-running data pipeline that records Delhi's air pollution and weath
 Every morning a GitHub Actions job pulls the previous day's hourly readings for New Delhi, rolls them up into one row per day, and commits the new row along with fresh charts and the summary below. No server and no API keys are needed, and the whole pipeline is a single Python script that uses only the standard library.
 
 <!-- AUTO:START -->
+## Latest day: Sunday 27 December 2026
+
+| PM2.5 mean | PM10 mean | Peak US AQI | India AQI band (PM2.5) | High / Low | Rain |
+|---:|---:|---:|---|---:|---:|
+| 148.5 µg/m³ | 152.9 µg/m³ | 220 | **Very Poor** | 23.3° / 15.4°C | 2.0 mm |
+
+The last 7 days averaged **185 µg/m³** of PM2.5, which is 12.3 times the WHO 24-hour guideline. That is 83% worse than the week before.
+Across all 90 days recorded, the cleanest day was 2026-10-30 (28.8 µg/m³) and the dirtiest was 2026-12-23 (312.0 µg/m³).
+
+![Delhi PM2.5](charts/pm25.svg)
+
+![Delhi temperature](charts/temperature.svg)
+
+## Monthly summary
+
+| Month | Days | Avg PM2.5 (µg/m³) | Days Poor or worse | Avg high (°C) | Avg low (°C) | Rain (mm) |
+|---|---:|---:|---:|---:|---:|---:|
+| December 2026 | 27 | 127 | 18 | 22.0 | 12.3 | 6.0 |
+| November 2026 | 30 | 119 | 22 | 26.5 | 16.5 | 0.0 |
+| October 2026 | 31 | 75 | 7 | 30.8 | 21.8 | 124.5 |
+| September 2026 | 2 | 60 | 0 | 31.8 | 22.7 | 0.0 |
+
+<sub>Data through 2026-12-27. Updated automatically every morning by GitHub Actions.</sub>
 <!-- AUTO:END -->
 
 ## The dataset
