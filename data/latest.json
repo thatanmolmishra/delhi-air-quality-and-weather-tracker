@@ -1,15 +1,15 @@
 {
-  "date": "2026-12-27",
-  "pm2_5_mean": 148.5,
-  "pm10_mean": 152.9,
-  "no2_mean": 38.4,
-  "ozone_max": 145.0,
-  "us_aqi_max": 220,
-  "naqi_pm25_category": "Very Poor",
-  "temp_max_c": 23.3,
-  "temp_min_c": 15.4,
-  "temp_mean_c": 18.4,
-  "humidity_mean_pct": 90.0,
-  "precip_mm": 2.0,
-  "wind_max_kmh": 10.3
+  "date": "2026-12-28",
+  "pm2_5_mean": 81.6,
+  "pm10_mean": 83.9,
+  "no2_mean": 26.7,
+  "ozone_max": 105.0,
+  "us_aqi_max": 227,
+  "naqi_pm25_category": "Moderate",
+  "temp_max_c": 19.0,
+  "temp_min_c": 13.5,
+  "temp_mean_c": 16.2,
+  "humidity_mean_pct": 85.0,
+  "precip_mm": 15.0,
+  "wind_max_kmh": 11.9
 }
